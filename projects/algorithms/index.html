@@ -34,7 +34,7 @@
       <h1>알고리즘 시각화</h1>
       <p class="tagline">알고리즘 수업에서 Processing으로 만든 시각화 과제를 p5.js로 옮겨, 브라우저에서 바로 단계별로 실행해 볼 수 있게 했습니다.</p>
       <div class="chips">
-        <span class="chip">p5.js</span><span class="chip">Processing</span><span class="chip">정렬</span><span class="chip">이진 탐색 트리</span><span class="chip">동적 계획법</span>
+        <span class="chip">p5.js</span><span class="chip">Processing</span><span class="chip">정렬</span><span class="chip">이진 탐색 트리</span><span class="chip">동적 계획법</span><span class="chip">BFS · DFS</span><span class="chip">MST (Kruskal)</span><span class="chip">스택</span>
       </div>
       <div class="hero-actions">
         <a class="btn primary" href="https://github.com/Kitbomin/Algorithm2026" target="_blank" rel="noopener">GitHub 저장소</a>
@@ -46,6 +46,8 @@
         <button role="tab" class="tab" data-tab="sort" aria-selected="true">정렬</button>
         <button role="tab" class="tab" data-tab="bst" aria-selected="false">이진 탐색 트리</button>
         <button role="tab" class="tab" data-tab="dp" aria-selected="false">동적 계획법</button>
+        <button role="tab" class="tab" data-tab="graph" aria-selected="false">그래프</button>
+        <button role="tab" class="tab" data-tab="stack" aria-selected="false">스택 계산기</button>
       </div>
 
       <!-- 정렬 -->
@@ -133,6 +135,74 @@
           </div>
         </div>
       </div>
+
+      <!-- 그래프 -->
+      <div class="panel" id="panel-graph" role="tabpanel" hidden>
+        <div class="dp-grid">
+          <div class="card stage">
+            <div class="stage-head"><b>BFS · DFS 탐색</b><span class="meta" id="tvInfo"></span></div>
+            <div class="seg-ctl" id="tvAlgo">
+              <button type="button" data-a="bfs" aria-pressed="true">BFS (큐)</button>
+              <button type="button" data-a="dfs" aria-pressed="false">DFS (스택)</button>
+              <button type="button" data-a="dfsr" aria-pressed="false">DFS (재귀)</button>
+            </div>
+            <svg class="gsvg" id="tvSvg" viewBox="0 0 400 310" role="img" aria-label="탐색 그래프"></svg>
+            <div class="ds-row"><span class="ds-label" id="tvDsLabel">큐</span><div class="ds" id="tvDs"></div></div>
+            <div class="ds-row"><span class="ds-label">방문 순서</span><div class="ds order" id="tvOrder"></div></div>
+            <p class="step-msg" id="tvMsg"></p>
+            <div class="controls">
+              <button class="btn small" id="tvPrev">◀</button>
+              <button class="btn small primary" id="tvPlay">▶ 재생</button>
+              <button class="btn small" id="tvNext">▶</button>
+              <span class="meta">정점을 누르면 시작점이 바뀝니다</span>
+            </div>
+          </div>
+          <div class="card stage">
+            <div class="stage-head"><b>최소 신장 트리 (Kruskal)</b><span class="meta" id="krInfo"></span></div>
+            <svg class="gsvg" id="krSvg" viewBox="0 0 420 300" role="img" aria-label="가중치 그래프"></svg>
+            <div class="table-scroll"><table class="grid-t edges" id="krTable"></table></div>
+            <p class="step-msg" id="krMsg"></p>
+            <div class="controls">
+              <button class="btn small" id="krPrev">◀</button>
+              <button class="btn small primary" id="krPlay">▶ 재생</button>
+              <button class="btn small" id="krNext">▶</button>
+              <button class="btn small" id="krNew">🔀 가중치 바꾸기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 스택 계산기 -->
+      <div class="panel" id="panel-stack" role="tabpanel" hidden>
+        <div class="card stage">
+          <div class="stage-head"><b>중위 → 후위 표기 변환과 계산</b><span class="meta" id="calcInfo"></span></div>
+          <div class="controls" style="margin:0 0 12px">
+            <input class="num expr" id="calcExpr" type="text" value="(3 + 4) * 2 - 8 / 4" aria-label="중위 표기식" spellcheck="false" autocomplete="off">
+            <button class="btn small primary" id="calcRun">변환</button>
+            <span class="meta">정수 · 괄호 · + − × ÷ (나눗셈은 정수 나눗셈)</span>
+          </div>
+          <div class="calc-out">
+            <div><span class="ds-label">후위 표기</span><code id="calcPostfix">-</code></div>
+            <div><span class="ds-label">결과</span><b id="calcResult">-</b></div>
+          </div>
+          <div class="dp-grid" style="margin-top:12px">
+            <div>
+              <h4 class="mini-h">① 변환 (Shunting-yard)</h4>
+              <div class="table-scroll"><table class="grid-t steps" id="calcT1"></table></div>
+            </div>
+            <div>
+              <h4 class="mini-h">② 후위식 계산</h4>
+              <div class="table-scroll"><table class="grid-t steps" id="calcT2"></table></div>
+            </div>
+          </div>
+          <p class="step-msg" id="calcMsg"></p>
+          <div class="controls">
+            <button class="btn small" id="calcPrev">◀</button>
+            <button class="btn small primary" id="calcPlay">▶ 재생</button>
+            <button class="btn small" id="calcNext">▶</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="wrap section">
@@ -158,6 +228,16 @@
           <p><b>원인</b> 조약돌 패턴에 '위+아래'가 빠져 있었고, 행렬 경로는 메모 없는 재귀라 O(2<sup>n</sup>).</p>
           <p><b>해결</b> 교재 정의의 4패턴으로 수정, 행렬 경로는 표를 채우는 O(n²) 상향식 DP + 경로 역추적.</p>
         </article>
+        <article class="card issue">
+          <h3>그래프 · 스택 과제는 콘솔 출력뿐</h3>
+          <p><b>원인</b> <code>bfs_dfs</code> · <code>Kruskal</code> · <code>infix_to_postfix</code> 스케치는 <code>draw()</code>가 비어 있고 결과를 <code>println</code>으로만 출력.</p>
+          <p><b>해결</b> 같은 예시 그래프와 규칙(인접 정점 오름차순, 역순 push, 안정 정렬 + Union-Find)으로 큐 · 스택 · 집합 상태를 단계별로 시각화. 원본 출력값과 일치함을 확인.</p>
+        </article>
+        <article class="card issue">
+          <h3>계산기가 잘못된 식에서 멈춤</h3>
+          <p><b>원인</b> 괄호 짝이 맞지 않거나 연산자가 연달아 오면 빈 스택에서 <code>pop()</code> → 예외.</p>
+          <p><b>해결</b> 변환 전에 토큰 순서를 검사해 괄호 · 피연산자 누락 · 0으로 나누기 · 허용되지 않는 문자를 위치와 함께 안내. 정수 나눗셈은 Java와 같이 0 방향 버림.</p>
+        </article>
       </div>
     </section>
   </main>
@@ -174,6 +254,8 @@
   <script src="sorting.js"></script>
   <script src="bst.js"></script>
   <script src="dp.js"></script>
+  <script src="graph.js"></script>
+  <script src="stackcalc.js"></script>
   <script>
     // 탭 전환
     document.querySelectorAll('.tab').forEach(function (t) {

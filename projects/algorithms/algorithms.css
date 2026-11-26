@@ -37,3 +37,54 @@
 .grid-t td.peb::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--spk2); }
 .grid-t td.empty { color: var(--line); }
 .grid-t.mat td small { display: block; font-size: 11px; color: var(--muted); line-height: 1; }
+
+/* 그래프 (SVG) */
+.gsvg { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+.g-edge { stroke: var(--line); stroke-width: 3; transition: stroke .2s; }
+.g-edge.on { stroke: var(--accent); stroke-width: 4; }
+.g-edge.w { stroke: var(--muted); stroke-width: 2; opacity: .55; }
+.g-edge.w.on { stroke: var(--spk2); stroke-width: 5; opacity: 1; }
+.g-edge.w.skip { stroke: var(--spk1); stroke-dasharray: 6 5; opacity: .7; }
+.g-edge.w.cur { opacity: 1; stroke-width: 6; }
+.w-bg { fill: var(--surface); stroke: var(--line); }
+.w-bg.cur { stroke: var(--accent); stroke-width: 2; }
+.w-t { fill: var(--text); font-size: 12px; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.g-node circle { fill: var(--surface); stroke: var(--muted); stroke-width: 2; transition: fill .2s, stroke .2s; }
+.g-node text { fill: var(--text); font-size: 15px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+#tvSvg .g-node { cursor: pointer; }
+#tvSvg .g-node:focus { outline: none; }
+#tvSvg .g-node:focus circle:first-child { stroke-width: 4; }
+.g-node.start circle:first-child { stroke-dasharray: 4 3; }
+.g-node.seen circle:first-child { fill: color-mix(in srgb, var(--spk3) 25%, var(--surface)); stroke: var(--spk3); }
+.g-node.done circle:first-child { fill: var(--accent-soft); stroke: var(--accent); }
+.g-node.cur circle:first-child { fill: var(--accent); stroke: var(--accent); }
+.g-node.cur text { fill: #fff; }
+.g-node.look circle:first-child { stroke: var(--spk1); stroke-width: 4; }
+.g-node .badge { fill: var(--spk3); stroke: none; }
+.g-node .badge-t { fill: #000; font-size: 10px; }
+
+/* 큐 · 스택 칩 */
+.ds-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
+.ds-label { font-size: 12px; color: var(--muted); min-width: 92px; }
+.ds { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 26px; }
+.ds span { display: inline-block; min-width: 26px; padding: 2px 8px; text-align: center; border-radius: 6px; background: color-mix(in srgb, var(--spk3) 25%, var(--surface)); border: 1px solid var(--spk3); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ds.order span { background: var(--accent-soft); border-color: var(--accent); }
+.ds em { font-style: normal; font-size: 12px; color: var(--muted); }
+
+/* 크루스칼 간선 표 · 계산기 단계 표 */
+.grid-t.edges td, .grid-t.steps td { height: 30px; font-size: 13px; }
+.grid-t.edges tr.pick td { background: color-mix(in srgb, var(--spk2) 18%, transparent); }
+.grid-t.edges tr.skip td { color: var(--muted); text-decoration: line-through; }
+.grid-t.edges tr.skip td:last-child { text-decoration: none; color: var(--spk1); }
+.grid-t tr.cur td { outline: 2px solid var(--accent); outline-offset: -2px; }
+.grid-t.steps { width: 100%; }
+.grid-t.steps td.act { text-align: left; color: var(--muted); }
+.grid-t.steps td.mono { font-family: ui-monospace, Consolas, monospace; text-align: left; }
+.grid-t.steps tr.later td { opacity: .22; }
+.grid-t.steps .ds span { min-width: 22px; padding: 0 6px; font-size: 12px; }
+.num.expr { flex: 1 1 260px; width: auto; font-family: ui-monospace, Consolas, monospace; font-size: 15px; }
+.calc-out { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.calc-out code { font-size: 15px; }
+.calc-out b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.mini-h { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.err { color: var(--spk1); font-weight: 600; }

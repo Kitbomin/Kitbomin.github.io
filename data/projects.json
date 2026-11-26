@@ -45,11 +45,11 @@
   {
     "slug": "algorithm-viz",
     "title": "알고리즘 시각화",
-    "summary": "정렬 6종 · 이진 탐색 트리 · 동적 계획법을 브라우저에서 단계별로 실행해 보는 시각화. Processing 과제를 p5.js로 포팅하며 미구현·오류 부분을 보수.",
+    "summary": "정렬 6종 · 이진 탐색 트리 · 동적 계획법 · BFS/DFS · 최소 신장 트리(Kruskal) · 스택 계산기를 브라우저에서 단계별로 실행해 보는 시각화. Processing 과제를 웹으로 옮기며 미구현·오류 부분을 보수.",
     "period": "2026",
     "type": "개인 · 알고리즘 수업",
     "featured": false,
-    "tags": ["p5.js", "Processing", "Algorithm", "Visualization"],
+    "tags": ["p5.js", "Processing", "Algorithm", "Graph", "Visualization"],
     "highlights": [],
     "repo": "https://github.com/Kitbomin/Algorithm2026",
     "page": "projects/algorithms/",
