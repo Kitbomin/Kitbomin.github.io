@@ -162,6 +162,7 @@
     algoIdx = (i + ALGOS.length) % ALGOS.length;
     setPlaying(false);
     rebuild();
+    try { window.dispatchEvent(new CustomEvent('sortalgo', { detail: ALGOS[algoIdx].id })); } catch (e) {}
   }
 
   $('algoBtns').innerHTML = ALGOS.map(function (a, i) {
