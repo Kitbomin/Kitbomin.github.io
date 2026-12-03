@@ -92,8 +92,8 @@
 /* ---- 원본 Processing 코드 뷰어 ---- */
 .src-card { padding: 18px; margin-top: 16px; }
 .src-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.src-head h3 { margin: 0; font-size: 17px; }
-.src-head h3 .muted { font-weight: 500; font-size: 13px; margin-left: 4px; }
+.src-head h2 { margin: 0; font-size: 17px; }
+.src-head h2 .muted { font-weight: 500; font-size: 13px; margin-left: 4px; }
 .src-actions { display: flex; gap: 6px; }
 .src-files { margin-bottom: 8px; }
 .src-files button { font-size: 13px; padding: 5px 12px; }
@@ -101,7 +101,7 @@
 .src-meta code { font-size: 12.5px; }
 .src-note { margin: 0 0 10px; font-size: 13px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); }
 pre.code {
-  --c-bg: #f7f7f5; --c-ln: #a8a29e; --c-k: #7c3aed; --c-t: #0e7490; --c-f: #1d4ed8; --c-s: #b45309; --c-n: #be123c; --c-c: #78716c;
+  --c-bg: #f7f7f5; --c-ln: #a8a29e; --c-k: #7c3aed; --c-t: #0e7490; --c-f: #1d4ed8; --c-s: #b45309; --c-n: #be123c; --c-c: #6b645f;
   margin: 0; max-height: 460px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--c-bg);
   font: 13px/1.6 ui-monospace, SFMono-Regular, Consolas, "D2Coding", monospace; tab-size: 4; counter-reset: ln;
   padding: 10px 0;

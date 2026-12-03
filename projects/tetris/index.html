@@ -2,9 +2,22 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="React + TypeScript로 만든 테트리스 — 김보민" />
+    <meta name="description" content="React + TypeScript로 만든 테트리스. 블록 고정·키 입력 폭주 등 버그 7건을 useReducer 구조로 고쳐 브라우저에서 바로 플레이할 수 있습니다. 모바일 터치 지원." />
+    <!-- seo -->
+    <link rel="canonical" href="https://kitbomin.github.io/projects/tetris/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#4f46e5">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="김보민 포트폴리오">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:url" content="https://kitbomin.github.io/projects/tetris/">
+    <meta property="og:title" content="React Tetris | 김보민">
+    <meta property="og:description" content="React + TypeScript로 만든 테트리스. 블록 고정·키 입력 폭주 등 버그 7건을 useReducer 구조로 고쳐 브라우저에서 바로 플레이할 수 있습니다. 모바일 터치 지원.">
+    <meta property="og:image" content="https://kitbomin.github.io/assets/img/tetris.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- /seo -->
     <title>React Tetris | 김보민</title>
     <style>
       .home-link { position: fixed; top: 12px; left: 14px; z-index: 10; color: #9aa; font: 14px system-ui, sans-serif; text-decoration: none; }
@@ -15,6 +28,6 @@
   </head>
   <body>
     <a class="home-link" href="https://kitbomin.github.io/#projects">← 포트폴리오</a>
-    <div id="root"></div>
+    <main><div id="root"></div></main>
   </body>
 </html>

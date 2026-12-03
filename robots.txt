@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# 팀 프로젝트 UI 시안(정적 목업)은 검색 결과에서 제외
+Disallow: /projects/task-manager/demo/
+
+Sitemap: https://kitbomin.github.io/sitemap.xml

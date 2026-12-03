@@ -60,7 +60,7 @@
     }).join('');
 
     $('stack').innerHTML = Object.keys(s.stack).map(function (k) {
-      return '<div><h4>' + esc(k) + '</h4>' + chips(s.stack[k]) + '</div>';
+      return '<div><h3>' + esc(k) + '</h3>' + chips(s.stack[k]) + '</div>';
     }).join('');
 
     renderThesis(s.thesis);

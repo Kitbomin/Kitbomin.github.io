@@ -1,5 +1,5 @@
 /* 프로젝트 상세 페이지 공통 스타일 (style.css 위에 덧붙임) */
-:root { --spk0: #4f46e5; --spk1: #e11d48; --spk2: #059669; --spk3: #d97706; }
+:root { --spk0: #4f46e5; --spk1: #e11d48; --spk2: #047857; --spk3: #d97706; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --spk0: #818cf8; --spk1: #fb7185; --spk2: #34d399; --spk3: #fbbf24; }
 }

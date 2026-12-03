@@ -2,7 +2,7 @@
   --bg: #fafaf9;
   --surface: #ffffff;
   --text: #1c1917;
-  --muted: #78716c;
+  --muted: #68625d;
   --line: #e7e5e4;
   --accent: #4f46e5;
   --accent-soft: #eef2ff;
@@ -80,7 +80,7 @@ img { max-width: 100%; display: block; }
 .edu strong { display: block; }
 .edu .minor { color: var(--accent-text); font-weight: 600; }
 .stack { display: grid; gap: 16px; }
-.stack h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+.stack h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--line); }
 

@@ -98,7 +98,7 @@
     box.className = 'card src-card';
     box.innerHTML =
       '<div class="src-head">' +
-        '<h3>내가 작성한 원본 코드 <span class="muted">Processing</span></h3>' +
+        '<h2>내가 작성한 원본 코드 <span class="muted">Processing</span></h2>' +
         '<div class="src-actions">' +
           '<button type="button" class="btn small src-copy">복사</button>' +
           '<a class="btn small src-gh" target="_blank" rel="noopener">GitHub에서 보기 ↗</a>' +

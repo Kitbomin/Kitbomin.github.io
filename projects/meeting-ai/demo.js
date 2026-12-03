@@ -132,6 +132,9 @@
     var t = audio.currentTime;
     $('cur').textContent = fmt(t);
     $('playhead').style.left = (Math.min(t, total) / total * 100) + '%';
+    var tl = $('timeline');
+    tl.setAttribute('aria-valuenow', Math.round(Math.min(t, total) / total * 100));
+    tl.setAttribute('aria-valuetext', fmt(t) + ' / ' + fmt(total));
 
     var active = -1;
     data.transcript.forEach(function (s, i) { if (t >= s.start - 0.05 && t <= s.end + 0.3) active = i; });
